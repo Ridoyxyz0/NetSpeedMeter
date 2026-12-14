@@ -1,3 +1,32 @@
+name: Build Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install requirements
+        run: pip install psutil pyinstaller
+
+      - name: Build exe
+        run: pyinstaller --onefile --noconsole --icon=logo.ico --name NetSpeedMeter netspeed.py
+
+      - name: Upload exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: NetSpeedMeter
+          path: dist/NetSpeedMeter.exe
+
 import ctypes
 import json
 import os
